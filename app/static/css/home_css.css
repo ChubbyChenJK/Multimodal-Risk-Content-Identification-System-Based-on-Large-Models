@@ -1,0 +1,202 @@
+/* Reset default margin and padding */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    min-height: 100vh;
+    background-color: #f4f4f9;
+}
+
+header {
+    background-color: #2c2e3b;
+    width: 100%;
+    padding: 20px 0;
+    text-align: center;
+    position: fixed;
+    top: 0;
+    left: 0;
+}
+
+header h1 {
+    color: #fff;
+    font-size: 24px;
+    margin: 0;
+}
+
+main {
+    width: 100%;
+    max-width: 1900px;
+    padding: 120px 20px 20px; /* Adjusted padding to account for fixed header */
+    text-align: center;
+}
+
+.upload-container {
+    display: flex;
+    justify-content: space-between;
+    margin: 20px 0;
+    gap: 40px; /* Space between upload boxes */
+}
+
+
+.text-input,
+.image-upload,
+.file-upload,
+.options {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    flex: 1; /* 确保每个部分占据整个左侧边栏的高度 */
+    position: relative; /* 使子元素可以相对定位 */
+}
+
+.text-input label,
+.image-upload label,
+.file-upload label {
+    font-size: 14px;
+    text-align: center; /* 标签居中 */
+}
+
+.text-input textarea,
+.image-upload input,
+.file-upload input {
+    padding: 10px;
+    border: none;
+    border-radius: 5px;
+    background-color: #444;
+    color: #fff;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.text-input textarea {
+    height: 500px;
+    resize: none;
+    width: 100%; /* 确保宽度为100% */
+    border: none;
+    border-radius: 5px;
+    background-color: #444;
+    color: #fff;
+    padding: 10px; /* 确保文本与边框有适当的距离 */
+    box-sizing: border-box; /* 计算宽度时包含填充和边框 */
+}
+
+.text-input textarea::placeholder {
+    color: #aaa; /* 改变占位符颜色 */
+    font-size: 18px;
+    font-family: Arial, sans-serif;
+    opacity: 1; /* 确保占位符完全不透明 */
+    position: absolute; /* 绝对定位以便居中 */
+    top: 50%; /* 垂直居中 */
+    left: 50%; /* 水平居中 */
+    transform: translate(-50%, -50%); /* 使用变换居中 */
+    text-align: center; /* 确保占位符文本居中 */
+    pointer-events: none; /* 禁用指针事件，以便输入时不会影响 */
+}
+
+#image-upload-box,
+#file-upload-box {
+    width: 100%;
+    height: 500px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* border: 2px dashed #ddd; */
+    border-radius: 5px;
+    color: #aaa;
+    font-size: 18px;
+    cursor: pointer;
+    overflow: hidden;
+    position: relative;
+    background-color: #444;
+}
+
+#image-preview,
+#file-preview {
+    width: 100%;
+    height: 100%;
+    display: none; /* Hidden until image is uploaded */
+    align-items: center;
+    justify-content: center;
+    overflow: auto;
+    position: relative;
+    background-color: #444;
+}
+
+#image-preview img {
+    max-width: 100%;
+    max-height: 500px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+#file-preview span {
+    color: #fff;
+    font-size: 16px;
+    cursor: pointer;
+    text-align: center;
+}
+
+
+.button-container {
+    display: flex;
+    justify-content: center; /* Center the buttons */
+    gap: 40px; /* Space between buttons */
+    margin-top: 20px;
+}
+
+button {
+    padding: 10px 20px;
+    font-size: 16px;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    width: 150px; /* Set consistent button width */
+}
+
+button#selectTypeBtn {
+    background-color: #007bff;
+}
+
+button#startDetectionBtn {
+    background-color: #28a745;
+}
+
+/* Dropdown menu styles */
+.dropdown {
+    position: relative;
+}
+
+.dropdown-menu {
+    display: none;
+    position: absolute;
+    max-height: 90px;         /* Set a maximum height for the dropdown */
+    overflow-y: auto;          /* Enable vertical scrolling */
+    top: 100%; /* Position directly below the button */
+    left: 0;
+    background-color: #fff;
+    border: 1px solid #ddd;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+    border-radius: 5px;
+    width: 100%; /* Match dropdown width to button width */
+    z-index: 1000;
+}
+
+.dropdown-item {
+    padding: 10px;
+    cursor: pointer;
+    text-align: left;
+}
+
+.dropdown-item:hover {
+    background-color: #f0f0f0;
+}

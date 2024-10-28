@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>基于大模型的多模态风险内容识别系统</title>
+    <link rel="stylesheet" href="../static/css/home_css.css">
+</head>
+<body>
+    <header>
+        <h1>基于大模型的多模态风险内容识别系统</h1>
+    </header>
+
+    <main>
+        <div class="upload-container">
+            <!-- 文本输入 -->
+            <div class="text-input">
+                <label for="text-input"><h2>文本输入</h2></label>
+                <textarea id="text-input" placeholder="请在此输入文本内容"></textarea>
+            </div>
+
+            <!-- 图像上传 -->
+            <div class="image-upload">
+                <label for="image-input"><h2>图像上传</h2></label>
+                <div id="image-upload-box" onclick="document.getElementById('image-input').click();">
+                    点击或拖拽图片到此处上传
+                    <input type="file" id="image-input" accept="image/*" onchange="previewImage()" style="display: none;">
+                </div>
+                <div id="image-preview" onclick="resetUpload('image')"></div>
+            </div>
+
+
+            <!-- 音视频上传 -->
+            <div class="file-upload">
+                <label for="file-input"><h2>音视频上传</h2></label>
+                <div id="file-upload-box" onclick="document.getElementById('file-input').click();">
+                    点击或拖拽文件到此处上传
+                    <input type="file" id="file-input" accept="video/*, audio/*" onchange="previewFile()" style="display: none;">
+                </div>
+                <div id="file-preview" onclick="resetUpload('file')">
+                    <!-- 点击预览文件可重新上传 -->
+                </div>
+            </div>
+        </div>
+
+        <div class="button-container">
+            <div class="dropdown">
+                <button id="selectTypeBtn">选择类别</button>
+                <div id="dropdownMenu" class="dropdown-menu">
+                    <div class="dropdown-item" data-type="1">涉诈短信</div>
+                    <div class="dropdown-item" data-type="2">仇恨言论</div>
+                    <div class="dropdown-item" data-type="3">虚假新闻</div>
+                    <div class="dropdown-item" data-type="4">伪造人脸</div>
+                    <div class="dropdown-item" data-type="5">伪造语音</div>
+                </div>
+            </div>
+            <button id="startDetectionBtn">开始检测</button>
+        </div>
+    </main>
+
+    <script src="../static/js/home_js.js"></script>
+</body>
+</html>

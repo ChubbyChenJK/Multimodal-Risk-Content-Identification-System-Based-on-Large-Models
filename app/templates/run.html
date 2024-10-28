@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../static/css/run_css.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <title>Future Universe</title>
+</head>
+<body>
+    <div class="top-bar">
+        <div class="logo">多模态风险内容识别系统</div>
+        <ul class="navigation">
+            <li><a href="#">主页</a></li>
+            <li><a href="#">登录</a></li>
+        </ul>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="side-panel">
+        <h2 style="text-align: center; font-weight: bold;">风险内容上传</h2>
+
+        <!-- 文本输入 -->
+        <div class="text-input">
+            <label for="text-input"><h2>文本输入</h2></label>
+            <textarea id="text-input" placeholder="请在此输入文本测试内容..."></textarea>
+        </div>
+
+        <!-- 图像上传 -->
+        <div class="image-upload">
+            <label for="image-input"><h2>图像上传</h2></label>
+            <input type="file" id="image-input" accept="image/*" onchange="previewImage()">
+            <div id="image-preview"></div>
+        </div>
+
+        <!-- 其他模态文件上传 -->
+        <div class="file-upload">
+            <label for="file-input"><h2>其他模态文件</h2></label>
+            <input type="file" id="file-input" accept="video/*, audio/*" onchange="previewFile()">
+            <div id="file-preview"></div>
+        </div>
+
+        <!-- 待测风险内容类别 -->
+        <div class="options">
+            <h2>待测风险内容类别</h2>
+            <button onclick="toggleOptions()" class="toggle-button">涉诈短信 <span class="arrow-icon">&#9660;</span></button>
+            <div class="option-list" id="option-list" style="display: none;">
+                <label for="option1" class="option-label" onclick="selectOption('option1')">涉诈短信</label>
+                <label for="option2" class="option-label" onclick="selectOption('option2')">仇恨言论</label>
+                <label for="option3" class="option-label" onclick="selectOption('option3')">虚假新闻</label>
+                <label for="option4" class="option-label" onclick="selectOption('option4')">伪造人脸</label>
+                <label for="option5" class="option-label" onclick="selectOption('option5')">伪造语音</label>
+            </div>
+        </div>
+
+        <!-- 执行按钮 -->
+        <div class="execute-button">
+            <button onclick="executeTest()">执行检测</button>
+        </div>
+    </div>
+
+    <main class="content-area">
+        <div class="scrollable-content">
+            <!-- 内容块示例 -->
+            <div class="content-block">
+                <span class="time-tag">2024-10-21 11:04:43</span>
+                <img src="../static/images/tmp_pic1.jpg" alt="Image 1" class="block-image">
+                <div class="block-text">
+                    <h3 class="result-title">检测结果：<span class="result-value-false">虚假新闻</span></h3>
+                    <h3 class="result-title">风险内容摘要:</h3>
+                    <p class="indented-paragraph">该图片中的人脸是AI伪造的,图片内容是一个女性的脸部,她有一个明显的黑色疤痕在左眼睛上。她的眼睛看起来有些疲惫,嘴唇微微张开,表情看起来有些疑惑或不安。该图片可能
+用于虚假营销、诈骗、欺骗等不法行为,因为它的人脸看起来非常真实,但是疤痕和微妙的表情差异可以让人怀疑其真实性。</p>
+                </div>
+            </div>
+            <div class="content-block">
+                <span class="time-tag">2024-10-23 23:36:54</span>
+                <img src="../static/images/tmp_pic2.jpg" alt="Image 1" class="block-image">
+                <div class="block-text">
+                    <h3 class="result-title">检测结果：<span class="result-value-false">虚假新闻</span></h3>
+                    <h3 class="result-title">风险内容摘要:</h3>
+                    <p class="indented-paragraph">该图片中的人脸是AI伪造的,图片内容是一个女性的脸部,她有一个明显的黑色疤痕在左眼睛上。她的眼睛看起来有些疲惫,嘴唇微微张开,表情看起来有些疑惑或不安。该图片可能
+用于虚假营销、诈骗、欺骗等不法行为,因为它的人脸看起来非常真实,但是疤痕和微妙的表情差异可以让人怀疑其真实性。</p>
+                </div>
+            </div>
+            <div class="content-block">
+                <span class="time-tag">2024-10-25 16:08:07</span>
+                <img src="../static/images/tmp_pic4.jpg" alt="Image 1" class="block-image">
+                <div class="block-text">
+                    <h3 class="result-title">检测结果：<span class="result-value-true">真实人脸</span></h3>
+                    <h3 class="result-title">风险内容摘要:</h3>
+                    <p class="indented-paragraph">该图片中的人脸是AI伪造的,图片内容是一个女性的脸部,她有一个明显的黑色疤痕在左眼睛上。她的眼睛看起来有些疲惫,嘴唇微微张开,表情看起来有些疑惑或不安。该图片可能
+用于虚假营销、诈骗、欺骗等不法行为,因为它的人脸看起来非常真实,但是疤痕和微妙的表情差异可以让人怀疑其真实性。</p>
+                </div>
+            </div>
+            <div class="content-block">
+                <span class="time-tag">2024-10-27 22:04:35</span>
+                <img src="../static/images/tmp_pic3.jpg" alt="Image 1" class="block-image">
+                <div class="block-text">
+                    <h3 class="result-title">检测结果：<span class="result-value-false">伪造人脸</span></h3>
+                    <h3 class="result-title">风险内容摘要:</h3>
+                    <p class="indented-paragraph">该图片中的人脸是AI伪造的,图片内容是一个女性的脸部,她有一个明显的黑色疤痕在左眼睛上。她的眼睛看起来有些疲惫,嘴唇微微张开,表情看起来有些疑惑或不安。该图片可能
+用于虚假营销、诈骗、欺骗等不法行为,因为它的人脸看起来非常真实,但是疤痕和微妙的表情差异可以让人怀疑其真实性。</p>
+                </div>
+            </div>
+            <!-- 可以继续添加更多的内容块... -->
+        </div>
+    </main>
+
+    <script src="../static/js/run_js.js"></script>
+</body>
+</html>

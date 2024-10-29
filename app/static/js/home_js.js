@@ -1,16 +1,39 @@
 const selectTypeBtn = document.getElementById("selectTypeBtn");
 const dropdownMenu = document.getElementById("dropdownMenu");
+const arrow = selectTypeBtn.querySelector(".arrow");
+const selectedTypeSpan = document.getElementById('selectedType');
+const dropdownItems = document.querySelectorAll('.dropdown-item');
 let selectedType = null;
 
 selectTypeBtn.addEventListener("click", function() {
-    dropdownMenu.style.display = dropdownMenu.style.display === "none" || dropdownMenu.style.display === "" ? "block" : "none";
+    const isMenuVisible = dropdownMenu.style.display === "block";
+    dropdownMenu.style.display = isMenuVisible ? "none" : "block";
+    
+    // Toggle arrow direction
+    if (isMenuVisible) {
+        arrow.classList.remove("down"); // Arrow points up
+    } else {
+        arrow.classList.add("down"); // Arrow points down
+    }
 });
 
 dropdownMenu.querySelectorAll(".dropdown-item").forEach(item => {
     item.addEventListener("click", function() {
         selectedType = this.getAttribute("data-type");
-        selectTypeBtn.innerText = `已选择类型 ${selectedType}`;
+        //selectTypeBtn.innerHTML = `${selectedType} <span class="arrow"></span>`;
         dropdownMenu.style.display = "none";
+        
+        // Reset arrow direction to up
+        arrow.classList.remove("down");
+    });
+});
+
+dropdownItems.forEach(item => {
+    item.addEventListener('click', function() {
+        // 获取所选项的 data-type 属性
+        const selectedType = this.getAttribute('data-type');
+        // 更新按钮文本
+        selectedTypeSpan.textContent = selectedType; 
     });
 });
 

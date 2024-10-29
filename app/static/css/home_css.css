@@ -41,7 +41,7 @@ main {
 .upload-container {
     display: flex;
     justify-content: space-between;
-    margin: 20px 0;
+    margin: 30px 0;
     gap: 40px; /* Space between upload boxes */
 }
 
@@ -171,6 +171,24 @@ button#startDetectionBtn {
     background-color: #28a745;
 }
 
+.arrow {
+    position: absolute;
+    right: 10px; /* Position arrow at the right side */
+    top: 50%;
+    transform: translateY(-50%) rotate(0deg);
+    width: 0;
+    height: 0;
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-bottom: 7px solid white; /* Solid black equilateral triangle */
+    transition: transform 0.3s ease;
+}
+
+/* Arrow-down style when dropdown is open */
+.arrow.down {
+    transform: translateY(-50%) rotate(180deg); /* Point arrow down */
+}
+
 /* Dropdown menu styles */
 .dropdown {
     position: relative;
@@ -179,9 +197,9 @@ button#startDetectionBtn {
 .dropdown-menu {
     display: none;
     position: absolute;
-    max-height: 90px;         /* Set a maximum height for the dropdown */
+    max-height: 250px;         /* Set a maximum height for the dropdown */
     overflow-y: auto;          /* Enable vertical scrolling */
-    top: 100%; /* Position directly below the button */
+    bottom: 100%; /* Position directly below the button */
     left: 0;
     background-color: #fff;
     border: 1px solid #ddd;

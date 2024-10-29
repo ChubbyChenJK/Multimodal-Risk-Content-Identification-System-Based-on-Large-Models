@@ -45,13 +45,15 @@
 
         <div class="button-container">
             <div class="dropdown">
-                <button id="selectTypeBtn">选择类别</button>
+                <button id="selectTypeBtn" aria-haspopup="true" aria-expanded="false">
+                    <span id="selectedType">选择类别</span><span class="arrow"></span>
+                </button>
                 <div id="dropdownMenu" class="dropdown-menu">
-                    <div class="dropdown-item" data-type="1">涉诈短信</div>
-                    <div class="dropdown-item" data-type="2">仇恨言论</div>
-                    <div class="dropdown-item" data-type="3">虚假新闻</div>
-                    <div class="dropdown-item" data-type="4">伪造人脸</div>
-                    <div class="dropdown-item" data-type="5">伪造语音</div>
+                    <div class="dropdown-item" data-type="涉诈短信">涉诈短信</div>
+                    <div class="dropdown-item" data-type="仇恨言论">仇恨言论</div>
+                    <div class="dropdown-item" data-type="虚假新闻">虚假新闻</div>
+                    <div class="dropdown-item" data-type="伪造人脸">伪造人脸</div>
+                    <div class="dropdown-item" data-type="伪造语音">伪造语音</div>
                 </div>
             </div>
             <button id="startDetectionBtn">开始检测</button>
